@@ -1,0 +1,73 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "description": "Conversation this message belongs to"
+    },
+    "artist_user_id": {
+      "type": "string",
+      "description": "Artist user id (denormalized for read access)"
+    },
+    "visitor_id": {
+      "type": "string",
+      "description": "Visitor user id (denormalized for read access)"
+    },
+    "sender_id": {
+      "type": "string",
+      "description": "User id of the sender"
+    },
+    "sender_name": {
+      "type": "string",
+      "description": "Sender display name (denormalized)"
+    },
+    "sender_role": {
+      "type": "string",
+      "enum": [
+        "visitor",
+        "artist"
+      ]
+    },
+    "body": {
+      "type": "string",
+      "description": "Message text"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "sender_id",
+    "sender_role",
+    "body"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

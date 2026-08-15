@@ -1,0 +1,121 @@
+{
+  "name": "AvailabilityWindow",
+  "type": "object",
+  "properties": {
+    "studio_id": {
+      "type": "string"
+    },
+    "artist_profile_id": {
+      "type": "string"
+    },
+    "artist_user_id": {
+      "type": "string",
+      "description": "Owning artist user id (denormalized)"
+    },
+    "artist_name": {
+      "type": "string",
+      "description": "Artist display name (denormalized)"
+    },
+    "studio_name": {
+      "type": "string",
+      "description": "Studio name (denormalized)"
+    },
+    "studio_cover_image": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Studio cover image URL (denormalized)"
+    },
+    "neighborhood": {
+      "type": "string"
+    },
+    "approx_lat": {
+      "type": "number"
+    },
+    "approx_lng": {
+      "type": "number"
+    },
+    "practice_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "opens_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC instant the window opens"
+    },
+    "closes_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Server-authoritative UTC instant the window closes"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "SCHEDULED",
+        "LIVE",
+        "CLOSED_BY_ARTIST",
+        "EXPIRED"
+      ],
+      "default": "LIVE"
+    },
+    "capacity": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Max concurrent visitors for this window, null = unlimited"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "PUBLIC",
+        "FOLLOWERS_ONLY",
+        "INVITE"
+      ],
+      "default": "PUBLIC"
+    },
+    "note": {
+      "type": "string",
+      "description": "Free text, e.g. glazing all afternoon, come watch"
+    },
+    "closed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "notified_count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many people were notified when opened"
+    },
+    "intent_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Active intents (denormalized)"
+    }
+  },
+  "required": [
+    "studio_id",
+    "opens_at",
+    "closes_at",
+    "state"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

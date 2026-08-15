@@ -1,0 +1,64 @@
+{
+  "name": "ArtistProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Owning user id"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Public artist name"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Short biography"
+    },
+    "practice_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "e.g. ceramics, painting, printmaking, sculpture"
+    },
+    "work_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "URLs of work images"
+    },
+    "website": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "neighborhood": {
+      "type": "string",
+      "description": "Home neighborhood, e.g. Bushwick"
+    },
+    "avatar": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Profile avatar image URL"
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

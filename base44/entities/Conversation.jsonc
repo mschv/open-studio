@@ -1,0 +1,108 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "artist_user_id": {
+      "type": "string",
+      "description": "Artist user id this thread belongs to"
+    },
+    "artist_profile_id": {
+      "type": "string",
+      "description": "ArtistProfile id (denormalized)"
+    },
+    "artist_name": {
+      "type": "string",
+      "description": "Artist display name (denormalized)"
+    },
+    "visitor_id": {
+      "type": "string",
+      "description": "Visitor user id (the other participant)"
+    },
+    "visitor_name": {
+      "type": "string",
+      "description": "Visitor display name (denormalized)"
+    },
+    "last_message_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_message_preview": {
+      "type": "string",
+      "default": "",
+      "description": "Truncated preview of the most recent message"
+    },
+    "last_message_by": {
+      "type": "string",
+      "enum": [
+        "visitor",
+        "artist"
+      ],
+      "default": "visitor"
+    },
+    "visitor_unread": {
+      "type": "number",
+      "default": 0,
+      "description": "Unread messages for the visitor"
+    },
+    "artist_unread": {
+      "type": "number",
+      "default": 0,
+      "description": "Unread messages for the artist"
+    }
+  },
+  "required": [
+    "artist_user_id",
+    "artist_profile_id",
+    "visitor_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

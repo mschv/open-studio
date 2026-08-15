@@ -1,0 +1,26 @@
+{
+  "properties": {
+    "role": {
+      "type": "string",
+      "description": "The role of the user in the app",
+      "enum": [
+        "admin",
+        "user"
+      ]
+    },
+    "persona": {
+      "type": "string",
+      "description": "In-app experience: artist (studio management) or art_lover (saved studios + visit plans)",
+      "enum": [
+        "artist",
+        "art_lover"
+      ],
+      "default": "art_lover"
+    }
+  },
+  "required": [
+    "role"
+  ],
+  "name": "User",
+  "type": "object"
+}

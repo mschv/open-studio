@@ -1,0 +1,148 @@
+{
+  "name": "VisitRequest",
+  "type": "object",
+  "properties": {
+    "studio_id": {
+      "type": "string"
+    },
+    "artist_profile_id": {
+      "type": "string",
+      "description": "ArtistProfile id (denormalized)"
+    },
+    "artist_user_id": {
+      "type": "string",
+      "description": "Artist user id (denormalized) for read access"
+    },
+    "studio_name": {
+      "type": "string",
+      "description": "Studio name (denormalized)"
+    },
+    "artist_name": {
+      "type": "string",
+      "description": "Artist display name (denormalized)"
+    },
+    "neighborhood": {
+      "type": "string"
+    },
+    "approx_lat": {
+      "type": "number"
+    },
+    "approx_lng": {
+      "type": "number"
+    },
+    "visitor_id": {
+      "type": "string",
+      "description": "Visiting user id"
+    },
+    "visitor_name": {
+      "type": "string",
+      "description": "Visitor display name (denormalized)"
+    },
+    "requested_date": {
+      "type": "string",
+      "description": "YYYY-MM-DD"
+    },
+    "start_time": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "end_time": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "start_iso": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "ISO start instant (browser-local) used to create the live window on accept"
+    },
+    "end_iso": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "ISO end instant (browser-local) used to create the live window on accept"
+    },
+    "note": {
+      "type": "string",
+      "description": "Optional message from the visitor"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "responded_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "studio_id",
+    "visitor_id",
+    "requested_date",
+    "start_time",
+    "end_time",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

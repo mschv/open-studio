@@ -1,0 +1,47 @@
+{
+  "name": "Artwork",
+  "type": "object",
+  "properties": {
+    "artist_profile_id": {
+      "type": "string",
+      "description": "Owning ArtistProfile id"
+    },
+    "artist_user_id": {
+      "type": "string",
+      "description": "Owning artist user id (denormalized for RLS)"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Artwork image URL"
+    },
+    "title": {
+      "type": "string",
+      "description": "Artwork title"
+    },
+    "medium": {
+      "type": "string",
+      "description": "Medium, e.g. oil on canvas"
+    },
+    "year": {
+      "type": "string",
+      "description": "Year created"
+    }
+  },
+  "required": [
+    "artist_profile_id",
+    "image_url",
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

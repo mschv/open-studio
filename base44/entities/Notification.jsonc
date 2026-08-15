@@ -1,0 +1,77 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Recipient user id"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "followed_artist_opened",
+        "nearby_opening",
+        "intent_received",
+        "window_closed",
+        "cluster_opening"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "high",
+        "critical"
+      ],
+      "default": "normal"
+    },
+    "related_window_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "related_studio_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "related_artist_profile_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "read": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "type",
+    "title",
+    "body"
+  ],
+  "rls": {
+    "read": {
+      "data.user_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "data.user_id": "{{user.id}}"
+    },
+    "delete": {
+      "data.user_id": "{{user.id}}"
+    }
+  }
+}

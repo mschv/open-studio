@@ -1,0 +1,54 @@
+{
+  "name": "SavedStudio",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Owning user id"
+    },
+    "studio_id": {
+      "type": "string",
+      "description": "Saved studio id"
+    },
+    "studio_name": {
+      "type": "string",
+      "description": "Studio name (denormalized)"
+    },
+    "artist_name": {
+      "type": "string",
+      "description": "Artist display name (denormalized)"
+    },
+    "artist_profile_id": {
+      "type": "string",
+      "description": "ArtistProfile id (denormalized)"
+    },
+    "approx_lat": {
+      "type": "number"
+    },
+    "approx_lng": {
+      "type": "number"
+    },
+    "neighborhood": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "studio_id",
+    "studio_name"
+  ],
+  "rls": {
+    "read": {
+      "data.user_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "data.user_id": "{{user.id}}"
+    },
+    "delete": {
+      "data.user_id": "{{user.id}}"
+    }
+  }
+}

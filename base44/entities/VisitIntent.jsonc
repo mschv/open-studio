@@ -1,0 +1,98 @@
+{
+  "name": "VisitIntent",
+  "type": "object",
+  "properties": {
+    "window_id": {
+      "type": "string"
+    },
+    "studio_id": {
+      "type": "string"
+    },
+    "artist_profile_id": {
+      "type": "string"
+    },
+    "artist_user_id": {
+      "type": "string",
+      "description": "Artist user id (denormalized) for read access"
+    },
+    "visitor_id": {
+      "type": "string",
+      "description": "Visiting user id"
+    },
+    "visitor_name": {
+      "type": "string",
+      "description": "Visitor display name (denormalized)"
+    },
+    "eta_minutes": {
+      "type": "number",
+      "description": "Estimated minutes to arrive"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "cancelled",
+        "completed",
+        "no_show"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "window_id",
+    "studio_id",
+    "visitor_id",
+    "eta_minutes",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.visitor_id": "{{user.id}}"
+        },
+        {
+          "data.artist_user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
